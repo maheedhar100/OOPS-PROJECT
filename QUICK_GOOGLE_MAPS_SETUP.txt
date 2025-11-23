@@ -1,0 +1,101 @@
+═══════════════════════════════════════════════════════════════
+  QUICK GOOGLE MAPS SETUP GUIDE
+═══════════════════════════════════════════════════════════════
+
+📍 WHERE IS .env FILE?
+   Location: C:\Users\Maheedhar\Desktop\live-mart\.env
+   
+   You can open it with:
+   - Notepad
+   - VS Code
+   - Any text editor
+
+═══════════════════════════════════════════════════════════════
+  STEP-BY-STEP SETUP (10 minutes)
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Create Google Cloud Project
+   → Go to: https://console.cloud.google.com/
+   → Click "New Project"
+   → Name: "Live MART"
+   → Click "Create"
+
+STEP 2: Enable APIs
+   → Go to: APIs & Services → Library
+   → Search and enable:
+      ✅ Maps JavaScript API
+      ✅ Geocoding API
+      ✅ Places API (optional)
+
+STEP 3: Create API Key
+   → Go to: APIs & Services → Credentials
+   → Click "+ CREATE CREDENTIALS" → "API key"
+   → COPY the API key (looks like: AIzaSy...)
+
+STEP 4: (Optional) Restrict API Key
+   → Click on the API key
+   → Application restrictions: HTTP referrers
+   → Add: http://localhost:3000/*
+   → API restrictions: Restrict key
+   → Select: Maps JavaScript API, Geocoding API
+   → Click "Save"
+
+STEP 5: Edit .env File
+   → Open: C:\Users\Maheedhar\Desktop\live-mart\.env
+   → Find line 25-27 (Google Maps section)
+   → Update:
+   
+   NEXT_PUBLIC_GOOGLE_MAPS_API_KEY="AIzaSy...your-api-key"
+
+STEP 6: Save and Restart
+   → Save the .env file
+   → Restart server (Ctrl+C, then npm run dev)
+
+STEP 7: Test
+   → Go to: http://localhost:3000/map
+   → You should see a map!
+
+═══════════════════════════════════════════════════════════════
+  EXAMPLE .env CONFIGURATION
+═══════════════════════════════════════════════════════════════
+
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY="AIzaSyAbCdEfGhIjKlMnOpQrStUvWxYz1234567"
+
+═══════════════════════════════════════════════════════════════
+  WHERE MAPS ARE USED
+═══════════════════════════════════════════════════════════════
+
+✅ /map - Shop locations map
+✅ Product pages - Shop location
+✅ Order tracking - Delivery location
+✅ Location filtering - Auto-detect location
+✅ Address search - Geocode addresses
+
+═══════════════════════════════════════════════════════════════
+  FREE TIER INFO
+═══════════════════════════════════════════════════════════════
+
+💰 $200 free credit per month
+   → 28,000 map loads
+   → 40,000 geocoding requests
+   → Usually enough for development!
+
+═══════════════════════════════════════════════════════════════
+  TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+❌ Map not showing?
+   → Check API key in .env
+   → Check browser console (F12) for errors
+   → Verify APIs are enabled
+
+❌ "API key not valid"?
+   → Make sure you copied entire key
+   → Check API restrictions allow localhost:3000
+
+✅ Still works without API key!
+   → App works, just without map features
+   → Location filtering still works manually
+
+═══════════════════════════════════════════════════════════════
+

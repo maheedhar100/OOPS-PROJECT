@@ -1,0 +1,259 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  // Connection pool settings
+  directUrl = env("DIRECT_URL") // Optional: for migrations
+}
+
+enum UserRole {
+  CUSTOMER
+  RETAILER
+  WHOLESALER
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  ONLINE
+  OFFLINE
+  COD
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  password      String?
+  name          String
+  phone         String?
+  role          UserRole
+  image         String?
+  emailVerified DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Location
+  address       String?
+  city          String?
+  state         String?
+  zipCode       String?
+  latitude      Float?
+  longitude     Float?
+
+  // Relations
+  customerOrders    Order[]       @relation("CustomerOrders")
+  retailerShop      Shop?         @relation("RetailerShop")
+  wholesalerShop    Shop?         @relation("WholesalerShop")
+  cartItems         CartItem[]
+  feedbacks         Feedback[]
+  retailerOrders    Order[]       @relation("RetailerOrders")
+  wholesalerOrders  Order[]       @relation("WholesalerOrders")
+
+  accounts Account[]
+  sessions Session[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model OTP {
+  id        String   @id @default(cuid())
+  email     String
+  code      String
+  expires   DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([email, code])
+  @@index([expires])
+}
+
+model Shop {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  address     String
+  city        String
+  state       String
+  zipCode     String
+  latitude    Float?
+  longitude   Float?
+  phone       String?
+  email       String?
+  image       String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  retailerId   String?  @unique
+  wholesalerId String? @unique
+  retailer     User?    @relation("RetailerShop", fields: [retailerId], references: [id])
+  wholesaler   User?    @relation("WholesalerShop", fields: [wholesalerId], references: [id])
+  products     Product[]
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  image       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  products    Product[]
+}
+
+model Product {
+  id            String    @id @default(cuid())
+  name          String
+  description   String    @db.Text
+  price         Float
+  stock         Int       @default(0)
+  image         String?
+  images        String[]  // Array of image URLs
+  categoryId    String
+  shopId        String
+  isActive      Boolean   @default(true)
+  isLocal       Boolean   @default(false) // Region-specific local items
+  availabilityDate DateTime? // Expected availability date for out-of-stock items
+  isProxyProduct Boolean  @default(false) // If true, product is available via wholesaler (for retailers)
+  proxyWholesalerId String? // Wholesaler ID if this is a proxy product
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  category      Category  @relation(fields: [categoryId], references: [id])
+  shop          Shop      @relation(fields: [shopId], references: [id])
+  cartItems     CartItem[]
+  orderItems    OrderItem[]
+  feedbacks     Feedback[]
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  userId   String
+  productId String
+  quantity Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model Order {
+  id            String        @id @default(cuid())
+  orderNumber   String        @unique
+  customerId    String
+  retailerId    String?
+  wholesalerId  String?
+  status        OrderStatus   @default(PENDING)
+  totalAmount   Float
+  paymentMethod PaymentMethod
+  paymentStatus PaymentStatus @default(PENDING)
+  deliveryDate  DateTime?
+  deliveryAddress String
+  deliveryCity    String
+  deliveryState   String
+  deliveryZipCode String
+  notes         String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  customer      User          @relation("CustomerOrders", fields: [customerId], references: [id])
+  retailer      User?         @relation("RetailerOrders", fields: [retailerId], references: [id])
+  wholesaler    User?         @relation("WholesalerOrders", fields: [wholesalerId], references: [id])
+  items         OrderItem[]
+  tracking      OrderTracking[]
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String
+  quantity  Int
+  price     Float   // Price at time of order
+
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+model OrderTracking {
+  id          String    @id @default(cuid())
+  orderId     String
+  status      OrderStatus
+  message     String?
+  location    String?
+  createdAt   DateTime  @default(now())
+
+  order       Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  userId   String
+  productId String
+  orderId   String?
+  rating    Int      // 1-5
+  comment   String?  @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+

@@ -1,0 +1,76 @@
+═══════════════════════════════════════════════════════════════
+  QUICK EMAIL OTP SETUP GUIDE
+═══════════════════════════════════════════════════════════════
+
+📍 WHERE IS .env FILE?
+   Location: C:\Users\Maheedhar\Desktop\live-mart\.env
+   
+   You can open it with:
+   - Notepad
+   - VS Code
+   - Any text editor
+
+═══════════════════════════════════════════════════════════════
+  STEP-BY-STEP SETUP (Gmail - 5 minutes)
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Enable 2-Step Verification
+   → Go to: https://myaccount.google.com/security
+   → Enable "2-Step Verification" (if not already enabled)
+
+STEP 2: Generate App Password
+   → Go to: https://myaccount.google.com/apppasswords
+   → Select "Mail" → "Other (Custom name)"
+   → Type: "Live MART"
+   → Click "Generate"
+   → COPY the 16-character password (you won't see it again!)
+
+STEP 3: Edit .env File
+   → Open: C:\Users\Maheedhar\Desktop\live-mart\.env
+   → Find lines 29-33 (Email section)
+   → Update:
+   
+   SMTP_HOST="smtp.gmail.com"
+   SMTP_PORT="587"
+   SMTP_USER="YOUR-EMAIL@gmail.com"          ← Your Gmail
+   SMTP_PASSWORD="YOUR-16-CHAR-PASSWORD"     ← App password (no spaces)
+
+STEP 4: Save and Restart
+   → Save the .env file
+   → Restart server (Ctrl+C, then npm run dev)
+
+STEP 5: Test
+   → Login at http://localhost:3000/auth/signin
+   → Check your email for OTP!
+
+═══════════════════════════════════════════════════════════════
+  EXAMPLE .env CONFIGURATION
+═══════════════════════════════════════════════════════════════
+
+SMTP_HOST="smtp.gmail.com"
+SMTP_PORT="587"
+SMTP_SECURE="false"
+SMTP_USER="john.doe@gmail.com"
+SMTP_PASSWORD="abcdefghijklmnop"
+
+═══════════════════════════════════════════════════════════════
+  TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+❌ OTP not received?
+   → Check spam folder
+   → Check browser console (F12) - OTP shown there as backup
+   → Verify you used App Password, not regular password
+
+❌ "Invalid login" error?
+   → Make sure 2-Step Verification is enabled
+   → Use App Password (16 characters), not regular password
+   → Remove spaces from app password
+
+✅ Still works without email!
+   → If email not configured, OTP is shown in console
+   → Open browser DevTools (F12) → Console tab
+   → Look for: "🔐 OTP for development: XXXXXX"
+
+═══════════════════════════════════════════════════════════════
+

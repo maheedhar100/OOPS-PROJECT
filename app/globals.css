@@ -1,0 +1,415 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Clean Minimal Font - FLEEK Style */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out;
+}
+
+:root {
+  /* Barcelona-Inspired Colorful Modern Palette */
+  --primary: #2563EB; /* Vibrant Blue */
+  --primary-hover: #1D4ED8;
+  --primary-light: #3B82F6;
+  --primary-dark: #1E40AF;
+  
+  --secondary: #EC4899; /* Vibrant Pink */
+  --secondary-hover: #DB2777;
+  --secondary-light: #F472B6;
+  
+  --accent: #10B981; /* Vibrant Green */
+  --accent-hover: #059669;
+  --accent-light: #34D399;
+  
+  --tertiary: #F59E0B; /* Vibrant Amber */
+  --tertiary-hover: #D97706;
+  
+  --purple: #8B5CF6; /* Vibrant Purple */
+  --purple-light: #A78BFA;
+  
+  /* Neutral Colors - Modern & Clean */
+  --gray-50: #FFFFFF;
+  --gray-100: #F9FAFB;
+  --gray-200: #F3F4F6;
+  --gray-300: #E5E7EB;
+  --gray-400: #D1D5DB;
+  --gray-500: #9CA3AF;
+  --gray-600: #6B7280;
+  --gray-700: #4B5563;
+  --gray-800: #374151;
+  --gray-900: #1F2937;
+  
+  /* Text Colors - Modern */
+  --text-primary: #1F2937;
+  --text-secondary: #4B5563;
+  --text-tertiary: #6B7280;
+  
+  /* Background - Clean with Color Accents */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F9FAFB;
+  --bg-tertiary: #F3F4F6;
+  --bg-accent: #EFF6FF; /* Light blue tint */
+  
+  /* Borders - Subtle with Color */
+  --border-color: #E5E7EB;
+  --border-hover: #D1D5DB;
+  --border-primary: #2563EB;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 26, 26, 26;
+    --background-end-rgb: 17, 17, 17;
+  }
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Typography - Modern Colorful */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Buttons - Clean Minimal FLEEK Style */
+.btn-fleek {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: 0;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.btn-fleek-primary {
+  background-color: #000000;
+  color: #FFFFFF;
+  border: 2px solid #000000;
+  padding: 0.875rem 1.5rem;
+}
+
+.btn-fleek-primary:hover {
+  background-color: #1a1a1a;
+  border-color: #1a1a1a;
+}
+
+.btn-fleek-secondary {
+  background-color: transparent;
+  color: #000000;
+  border: 2px solid #E5E5E5;
+  padding: 0.875rem 1.5rem;
+}
+
+.btn-fleek-secondary:hover {
+  border-color: #000000;
+  background-color: #FAFAFA;
+}
+
+/* Card Style - Colorful Modern */
+.modern-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.modern-card:hover {
+  border-color: var(--primary-light);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Trust Badge Style */
+.trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--tendril-text-secondary);
+  letter-spacing: -0.01em;
+}
+
+/* Section Spacing - Tendril Style */
+.section-tendril {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .section-tendril {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+/* Hero Text - Tendril Style */
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--tendril-text-primary);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--tendril-text-secondary);
+  line-height: 1.4;
+}
+
+/* Input Fields - Tendril Style */
+.input-tendril {
+  font-family: 'Inter', sans-serif;
+  border: 1px solid var(--tendril-gray-300);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  transition: all 0.2s ease;
+  background: var(--tendril-white);
+  color: var(--tendril-text-primary);
+}
+
+.input-tendril:focus {
+  outline: none;
+  border-color: var(--tendril-text-primary);
+  box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
+}
+
+.input-tendril::placeholder {
+  color: var(--tendril-text-tertiary);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar - Tendril Style */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--tendril-gray-50);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tendril-gray-300);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tendril-gray-400);
+}
+
+/* Minimal Animations - Only Essential */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+/* Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-100);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-400);
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Product Card - Colorful Modern */
+.product-card-modern {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.product-card-modern:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.15);
+}
+
+/* Section Backgrounds - Tendril Style */
+.bg-tendril-cream {
+  background-color: var(--tendril-cream);
+}
+
+.bg-tendril-gray-50 {
+  background-color: var(--tendril-gray-50);
+}
+
+/* Text Colors - Tendril Style */
+.text-tendril-primary {
+  color: var(--tendril-text-primary);
+}
+
+.text-tendril-secondary {
+  color: var(--tendril-text-secondary);
+}
+
+.text-tendril-tertiary {
+  color: var(--tendril-text-tertiary);
+}
+
+/* Border Colors - Tendril Style */
+.border-tendril {
+  border-color: var(--tendril-gray-200);
+}
+
+.border-tendril-light {
+  border-color: var(--tendril-gray-100);
+}
+
+/* Button Styles - Colorful Modern */
+.btn-modern {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  border-radius: 8px;
+  padding: 0.875rem 1.75rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.3);
+}
+
+.btn-modern:hover {
+  background: linear-gradient(135deg, var(--primary-hover), var(--secondary-hover));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px 0 rgba(37, 99, 235, 0.4);
+}
+
+.btn-modern:active {
+  transform: translateY(0);
+}
+
+.btn-modern-secondary {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-modern-secondary:hover {
+  background: var(--primary);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.3);
+}
+
+/* Gradient Text - Subtle */
+.gradient-text-modern {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
