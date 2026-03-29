@@ -202,8 +202,7 @@ export const authOptions: NextAuthOptions = {
           token.role = token.role || 'CUSTOMER'
         }
       }
-      
-      return token
+       return token
     },
     async session({ session, token }) {
       if (session.user) {
